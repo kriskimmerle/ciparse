@@ -1,0 +1,13 @@
+2026-02-04T10:30:00.1234567Z ##[group]Run actions/checkout@v4
+2026-02-04T10:30:00.2345678Z with:
+2026-02-04T10:30:00.3456789Z   repository: myorg/myrepo
+2026-02-04T10:30:02.1234567Z ##[endgroup]
+2026-02-04T10:30:02.2345678Z ##[group]Run pip install -r requirements.txt
+2026-02-04T10:30:03.1234567Z Collecting flask==3.0.0
+2026-02-04T10:30:03.2345678Z Successfully installed flask-3.0.0 requests-2.31.0
+2026-02-04T10:30:04.1234567Z ##[endgroup]
+2026-02-04T10:30:04.2345678Z ##[group]Run pytest tests/
+2026-02-04T10:30:05.1234567Z ============================= test session starts ==============================
+2026-02-04T10:30:05.2345678Z collected 15 items
+2026-02-04T10:30:08.1234567Z ============================== 15 passed in 2.84s =============================
+2026-02-04T10:30:08.2345678Z ##[endgroup]

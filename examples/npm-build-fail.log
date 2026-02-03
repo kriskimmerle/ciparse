@@ -1,0 +1,50 @@
+$ npm ci
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE could not resolve
+npm ERR!
+npm ERR! While resolving: react-scripts@5.0.1
+npm ERR! Found: react@18.2.0
+npm ERR! node_modules/react
+npm ERR!   react@"^18.2.0" from the root project
+npm ERR!
+npm ERR! Could not resolve dependency:
+npm ERR! peer react@"^17.0.0" from react-beautiful-dnd@13.1.1
+npm ERR! node_modules/react-beautiful-dnd
+npm ERR!
+npm ERR! Fix the upstream dependency conflict, or retry
+npm ERR! this command with --force or --legacy-peer-deps
+
+$ tsc --noEmit
+src/components/Dashboard.tsx:45:18 - error TS2339: Property 'data' does not exist on type 'Response'.
+
+45   const items = response.data.items;
+                    ~~~~~~~~~~~~
+
+src/utils/format.ts:12:3 - error TS7006: Parameter 'x' implicitly has an 'any' type.
+
+12   values.map(x => x.toString())
+       ~
+
+Found 2 errors.
+
+$ npm test -- --coverage
+ FAIL  src/components/__tests__/Dashboard.test.tsx
+  ● Dashboard Component › should render items
+
+    expect(received).toContain(expected)
+
+    Expected value: "Item 1"
+    Received string: ""
+
+      12 |     render(<Dashboard />);
+      13 |     const content = screen.getByTestId("content");
+    > 14 |     expect(content.textContent).toContain("Item 1");
+         |                                 ^
+      15 |   });
+
+      at Object.<anonymous> (src/components/__tests__/Dashboard.test.tsx:14:33)
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 12 passed, 13 total
+
+Process exited with code 1

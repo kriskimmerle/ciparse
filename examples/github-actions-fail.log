@@ -1,0 +1,49 @@
+2026-02-04T10:30:00.1234567Z ##[group]Run actions/checkout@v4
+2026-02-04T10:30:00.2345678Z with:
+2026-02-04T10:30:00.3456789Z   repository: myorg/myrepo
+2026-02-04T10:30:00.4567890Z   ref: refs/heads/main
+2026-02-04T10:30:02.1234567Z ##[endgroup]
+2026-02-04T10:30:02.2345678Z ##[group]Run actions/setup-python@v5
+2026-02-04T10:30:02.3456789Z with:
+2026-02-04T10:30:02.4567890Z   python-version: 3.12
+2026-02-04T10:30:05.1234567Z Successfully set up Python 3.12.1
+2026-02-04T10:30:05.2345678Z ##[endgroup]
+2026-02-04T10:30:05.3456789Z ##[group]Run pip install -r requirements.txt
+2026-02-04T10:30:06.1234567Z Collecting flask==3.0.0
+2026-02-04T10:30:06.2345678Z Collecting requests==2.31.0
+2026-02-04T10:30:06.3456789Z Collecting nonexistent-package==1.0.0
+2026-02-04T10:30:07.1234567Z ERROR: Could not find a version that satisfies the requirement nonexistent-package==1.0.0 (from -r requirements.txt (line 3))
+2026-02-04T10:30:07.2345678Z ERROR: No matching distribution found for nonexistent-package==1.0.0
+2026-02-04T10:30:07.3456789Z ##[error]Process completed with exit code 1
+2026-02-04T10:30:07.4567890Z ##[endgroup]
+2026-02-04T10:30:08.1234567Z ##[group]Run pytest tests/
+2026-02-04T10:30:08.2345678Z ============================= test session starts ==============================
+2026-02-04T10:30:08.3456789Z platform linux -- Python 3.12.1, pytest-8.0.0
+2026-02-04T10:30:08.4567890Z collected 15 items
+2026-02-04T10:30:09.1234567Z tests/test_api.py::test_create_user PASSED
+2026-02-04T10:30:09.2345678Z tests/test_api.py::test_get_user PASSED
+2026-02-04T10:30:09.3456789Z tests/test_api.py::test_delete_user FAILED
+2026-02-04T10:30:09.4567890Z 
+2026-02-04T10:30:10.1234567Z =================================== FAILURES ===================================
+2026-02-04T10:30:10.2345678Z ________________________________ test_delete_user _____________________________
+2026-02-04T10:30:10.3456789Z 
+2026-02-04T10:30:10.4567890Z     def test_delete_user():
+2026-02-04T10:30:11.1234567Z         response = client.delete("/api/users/1")
+2026-02-04T10:30:11.2345678Z >       assert response.status_code == 204
+2026-02-04T10:30:11.3456789Z E       AssertionError: assert 403 == 204
+2026-02-04T10:30:11.4567890Z 
+2026-02-04T10:30:12.1234567Z tests/test_api.py:45: AssertionError
+2026-02-04T10:30:12.2345678Z =========================== short test summary info ============================
+2026-02-04T10:30:12.3456789Z FAILED tests/test_api.py::test_delete_user - AssertionError: assert 403 == 204
+2026-02-04T10:30:12.4567890Z ========================= 1 failed, 2 passed in 3.21s =========================
+2026-02-04T10:30:13.1234567Z ##[error]Process completed with exit code 1
+2026-02-04T10:30:13.2345678Z ##[endgroup]
+2026-02-04T10:30:13.3456789Z
+2026-02-04T10:30:14.1234567Z Traceback (most recent call last):
+2026-02-04T10:30:14.2345678Z   File "app/models.py", line 42
+2026-02-04T10:30:14.3456789Z     result = db.query(
+2026-02-04T10:30:14.4567890Z   File "app/database.py", line 15
+2026-02-04T10:30:15.1234567Z     connection = pool.get()
+2026-02-04T10:30:15.2345678Z ConnectionRefusedError: [Errno 111] Connection refused
+2026-02-04T10:30:16.1234567Z
+2026-02-04T10:30:16.2345678Z ::error file=src/config.py,line=12::Missing required environment variable DATABASE_URL
